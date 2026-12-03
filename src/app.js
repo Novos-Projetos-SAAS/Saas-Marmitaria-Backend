@@ -1,3 +1,4 @@
+import { monitorRoutes } from './routes/monitorRoutes.js';
 import express from 'express';
 import cookieParser from 'cookie-parser';
 
@@ -103,6 +104,9 @@ app.use('/keep-alive', KeepAliveRoutes);
 app.use('/configuracoes', DadosEmpresaRoutes);
 app.use('/qz', QzRoutes);
 
+app.use('/monitor', monitorRoutes);
+
 app.use(errorHandler)
 
 export default app;
+
