@@ -1,3 +1,4 @@
+import { enabled, measure } from './passareMetrics.js';
 import express from 'express';
 import cookieParser from 'cookie-parser';
 
@@ -35,6 +36,7 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 const app = express();
+  if (enabled) app.use(measure);
 
 /**
  * A aplicação em produção fica atrás do proxy reverso da hospedagem.
