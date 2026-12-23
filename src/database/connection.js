@@ -1,3 +1,4 @@
+import { watchDb } from '../passareMetrics.js';
 import knex from 'knex';
 import configuration  from'../../knexfile.js';
 import chalk from 'chalk';
@@ -7,6 +8,7 @@ const enviroment = process.env.NODE_ENV || 'development';
 const config = configuration[enviroment];
 
 const connection = knex(config);
+watchDb(connection);
 
 connection.raw('SELECT 1')
     .then(() => {
