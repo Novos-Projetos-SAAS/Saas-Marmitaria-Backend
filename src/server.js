@@ -106,7 +106,9 @@ io.use(async (socket, next) => {
     }
 });
 
+import { watchSocket } from './passareMetrics.js';
 global.io = io;
+watchSocket(io);
 
 io.on('connection', socket => {
     socket.join('pedidos');
